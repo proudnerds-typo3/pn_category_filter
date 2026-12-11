@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.1] – 2026-12-11
+
+### Fixed
+
+- Search missed the first word of a list item, paragraph or heading when the
+  RTE wrote the blocks without whitespace in between (`<li>A</li><li>B</li>`):
+  stripping the tags glued the texts together. The highlighting ViewHelper with
+  `stripTags` showed them glued as well
+
 ## [1.1.0] – 2026-09-23
 
 No database changes; clear caches after the update. Suggestions while typing,
@@ -107,6 +116,7 @@ First public release.
   skip the `pushState` update but also skipped the `SearchManager`
   re-initialisation. Only the `pushState` call is conditional now.
 
-[Unreleased]: https://github.com/proudnerds-typo3/pn_category_filter/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/proudnerds-typo3/pn_category_filter/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/proudnerds-typo3/pn_category_filter/releases/tag/v1.0.0
+[Unreleased]: https://github.com/proudnerds-typo3/pn_category_filter/compare/1.1.1...HEAD
+[1.1.1]: https://github.com/proudnerds-typo3/pn_category_filter/compare/1.1.0...1.1.1
+[1.1.0]: https://github.com/proudnerds-typo3/pn_category_filter/compare/1.0.0...1.1.0
+[1.0.0]: https://github.com/proudnerds-typo3/pn_category_filter/releases/tag/1.0.0

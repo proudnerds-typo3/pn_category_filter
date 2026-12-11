@@ -6,6 +6,7 @@ namespace ProudNerds\PnCategoryFilter\Service;
 
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\ParameterType;
+use ProudNerds\PnCategoryFilter\Utility\HtmlText;
 use Psr\Log\LoggerInterface;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Context\LanguageAspect;
@@ -244,7 +245,7 @@ final class PageContentHydrationService
 
     private function cleanText(string $value): string
     {
-        $stripped = strip_tags($value);
+        $stripped = HtmlText::toPlainText($value);
         $collapsed = preg_replace('/\s+/u', ' ', $stripped) ?? $stripped;
         return trim($collapsed);
     }

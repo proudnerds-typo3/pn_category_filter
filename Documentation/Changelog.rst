@@ -11,6 +11,14 @@ Releases follow `Semantic Versioning <https://semver.org/>`__. Only
 ``Major.Minor`` versions are published as separate documentation branches,
 because patch releases never introduce breaking changes or new features.
 
+1.1.1
+=====
+
+-   Fixed: search missed the first word of a list item, paragraph or heading
+    when the rich text editor wrote the blocks without whitespace in between
+    (``<li>A</li><li>B</li>``); the highlighting ViewHelper with ``stripTags``
+    no longer glues those texts together either
+
 1.1.0
 =====
 
