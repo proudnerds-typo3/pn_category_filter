@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ProudNerds\PnCategoryFilter\ViewHelpers;
 
+use ProudNerds\PnCategoryFilter\Utility\HtmlText;
 use ProudNerds\PnCategoryFilter\Utility\TextNormalizer;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
@@ -72,7 +73,7 @@ class HighlightSearchTermViewHelper extends AbstractViewHelper
 
         // Strip HTML tags if requested (always, even without search term)
         if ($stripTags) {
-            $text = strip_tags($text);
+            $text = HtmlText::toPlainText($text);
         }
 
         // If no search term, return text as is (potentially with tags stripped)
